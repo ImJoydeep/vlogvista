@@ -8,7 +8,7 @@ from django.utils.text import slugify
 
 class JobImage(models.Model):
     name = models.CharField(max_length=150)
-    # image = models.ImageField(upload_to='Joblibrary/')
+    image = models.ImageField(upload_to='Joblibrary/')
 
     def __str__(self):
         return self.name

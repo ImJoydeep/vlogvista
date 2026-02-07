@@ -1,8 +1,8 @@
 from django.db import models
-
+from django.utils.html import strip_tags
 from django.urls import reverse
 from django.utils.text import slugify
-
+import uuid
 
 BLOG_CHOICE = (
     ("draft", "Draft"),
@@ -11,7 +11,7 @@ BLOG_CHOICE = (
 
 class BlogImage(models.Model):
     name = models.CharField(max_length=150)
-    # image = models.ImageField(upload_to='Bloglibrary/')
+    image = models.ImageField(upload_to='Bloglibrary/')
 
     def __str__(self):
         return self.name
@@ -21,9 +21,9 @@ class BlogImage(models.Model):
 
 
 class SEOBase(models.Model):
-    seo_title = models.CharField(max_length=70)
-    seo_description = models.CharField(max_length=255)
-    slug = models.SlugField(unique=True,max_length=300)
+    seo_title = models.CharField(max_length=70, blank=True)
+    seo_description = models.CharField(max_length=255, blank=True)
+    slug = models.SlugField(max_length=300, blank=True)
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
     class Meta:
@@ -32,9 +32,6 @@ class SEOBase(models.Model):
 
 class BlogCategory(models.Model):
     name = models.CharField(max_length=100)
-    slug = models.SlugField(unique=True)
-    seo_title = models.CharField(max_length=70)
-    seo_description = models.CharField(max_length=170)
 
     def __str__(self):
         return self.name
@@ -42,18 +39,32 @@ class BlogCategory(models.Model):
 class BlogPost(SEOBase):
     title = models.CharField(max_length=255)
     content = models.TextField()
-    category = models.ForeignKey(BlogCategory, on_delete=models.CASCADE, related_name='posts')
-    image = models.ForeignKey(BlogImage, on_delete=models.CASCADE)
-    image_alt = models.CharField(max_length=255)
+    category = models.ForeignKey(BlogCategory, on_delete=models.SET_NULL, null=True, blank=True, related_name='posts')
+    image = models.ForeignKey(BlogImage, on_delete=models.SET_NULL, null=True, blank=True)
+    image_alt = models.CharField(max_length=255, blank=True)
     status = models.CharField(max_length=10, choices=BLOG_CHOICE, default = "draft")
     
     def save(self, *args, **kwargs):
+        # SLUG
         if not self.slug:
-            self.slug = slugify(self.title)
-            super().save(*args, **kwargs)
+            base_slug = slugify(self.title)[:300]
+            self.slug = f"{base_slug}-{uuid.uuid4().hex[:6]}"
+
+
+        # SEO TITLE (Google sweet spot ≈ 55–60 chars)
+        if not self.seo_title:
+            self.seo_title = self.title.strip()[:70]
+
+        # SEO DESCRIPTION
+        if not self.seo_description:
+            plain_text = strip_tags(self.content).strip()
+            self.seo_description = plain_text[:160]
+
+        super().save(*args, **kwargs)
+
 
     def get_absolute_url(self):
-        return f"/blog/{self.category.slug}/{self.slug}"
+        return f"/blog/{self.slug}/"
 
     def __str__(self):
         return self.title
