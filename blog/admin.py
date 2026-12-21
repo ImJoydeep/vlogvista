@@ -5,9 +5,90 @@ from django.views.generic import (
     UpdateView,
     DeleteView,
 )
+
 from django.contrib.auth.mixins import LoginRequiredMixin, UserPassesTestMixin
 from django.urls import reverse_lazy
-from .models import BlogPost
+from django.contrib import admin
+from django.utils.html import format_html
+from .models import BlogPost, BlogImage, BlogCategory
+
+
+
+@admin.action(description="Publish selected posts")
+def make_published(modeladmin, request, queryset):
+    qs = queryset.filter(status="draft")
+    updated = qs.update(status="published")
+    modeladmin.message_user(
+        request,
+        f"{updated} draft post(s) were published."
+    )
+
+@admin.action(description="Unpublish (move to draft)")
+def make_draft(modeladmin, request, queryset):
+    qs = queryset.filter(status="published")
+    updated = qs.update(status="draft")
+    modeladmin.message_user(
+        request,
+        f"{updated} post(s) were moved to draft."
+    )
+
+
+@admin.register(BlogPost)
+class BlogPostAdmin(admin.ModelAdmin):
+    list_display = ("title", "status", "created_at")
+    list_filter = ("status",)
+    search_fields = ("title",)
+    readonly_fields = ("created_at", "updated_at")
+    actions = [make_published, make_draft]
+
+    fieldsets = (
+        ("Content", {
+            "fields": (
+                "title",
+                "content",
+                "category",
+                "image",
+                "image_alt",
+                "status",
+            )
+        }),
+        ("SEO (Advanced)", {
+            "classes": ("collapse",),
+            "fields": (
+                "seo_title",
+                "seo_description",
+                "slug",
+            )
+        }),
+        ("Timestamps", {
+            "classes": ("collapse",),
+            "fields": ("created_at", "updated_at"),
+        }),
+    )
+    
+@admin.register(BlogCategory)
+class BlogCategoryAdmin(admin.ModelAdmin):
+    list_display = ("name",)
+    search_fields = ("name",)
+
+
+
+
+@admin.register(BlogImage)
+class BlogImageAdmin(admin.ModelAdmin):
+    list_display = ("name", "image_preview")
+    search_fields = ("name",)
+
+    def image_preview(self, obj):
+        if obj.image:
+            return format_html(
+                '<img src="{}" style="height:50px;border-radius:4px;" />',
+                obj.image.url
+            )
+        return "—"
+
+    image_preview.short_description = "Preview"
+
 
 
 class AdminRequiredMixin(LoginRequiredMixin, UserPassesTestMixin):

@@ -2,6 +2,7 @@ from django.db import models
 from django.utils.html import strip_tags
 from django.urls import reverse
 from django.utils.text import slugify
+from ckeditor_uploader.fields import RichTextUploadingField
 import uuid
 
 BLOG_CHOICE = (
@@ -31,14 +32,14 @@ class SEOBase(models.Model):
 
 
 class BlogCategory(models.Model):
-    name = models.CharField(max_length=100)
+    name = models.CharField(max_length=100, unique=True)
 
-    def __str__(self):
-        return self.name
+    class Meta:
+        ordering = ("name",)
     
 class BlogPost(SEOBase):
     title = models.CharField(max_length=255)
-    content = models.TextField()
+    content = RichTextUploadingField()
     category = models.ForeignKey(BlogCategory, on_delete=models.SET_NULL, null=True, blank=True, related_name='posts')
     image = models.ForeignKey(BlogImage, on_delete=models.SET_NULL, null=True, blank=True)
     image_alt = models.CharField(max_length=255, blank=True)

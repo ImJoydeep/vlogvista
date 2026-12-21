@@ -1,0 +1,163 @@
+{% extends 'base.html' %}
+{% load static %}
+
+
+{% block content %}
+
+<!-- HOME -->
+<section class="section-hero overlay inner-page bg-image"
+  style="background-image: url({% static 'website/images/hero_1.jpg' %});" id="home-section">
+  <div class="container">
+    <div class="row">
+      <div class="col-md-7">
+        <h1 class="text-white font-weight-bold">About Us</h1>
+        <div class="custom-breadcrumbs">
+          <a href="{% url 'index' %}">Home</a> <span class="mx-2 slash">/</span>
+          <span class="text-white"><strong>About Us</strong></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="py-5 bg-image overlay-primary fixed overlay" id="next-section"
+  style="background-image: url({% static 'website/images/hero_1.jpg' %});">
+  <div class="container">
+    <div class="row mb-5 justify-content-center">
+      <div class="col-md-7 text-center">
+        <h2 class="section-title mb-2 text-white">TheWorkza at a Glance</h2>
+        <p class="lead text-white">A job and career information platform built mainly for job seekers in India, and open
+          to readers anywhere.</p>
+      </div>
+    </div>
+    <div class="row pb-0 block__19738 section-counter">
+
+      <div class="col-6 col-md-6 col-lg-3 mb-5 mb-lg-0">
+        <div class="d-flex align-items-center justify-content-center mb-2">
+          <strong class="number" data-number="2">0</strong>
+        </div>
+        <span class="caption">Job Sectors</span>
+      </div>
+
+      <div class="col-6 col-md-6 col-lg-3 mb-5 mb-lg-0">
+        <div class="d-flex align-items-center justify-content-center mb-2">
+          <strong class="number" data-number="5">0</strong>
+        </div>
+        <span class="caption">Blog Topics</span>
+      </div>
+
+      <div class="col-6 col-md-6 col-lg-3 mb-5 mb-lg-0">
+        <div class="d-flex align-items-center justify-content-center mb-2">
+          <strong class="number" data-number="0">0</strong>
+        </div>
+        <span class="caption">Logins Required</span>
+      </div>
+
+      <div class="col-6 col-md-6 col-lg-3 mb-5 mb-lg-0">
+        <div class="d-flex align-items-center justify-content-center mb-2">
+          <strong class="number" data-number="0">0</strong>
+        </div>
+        <span class="caption">Subscription Fees</span>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<section class="site-section pb-0">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-lg-6 mb-5 mb-lg-0">
+        <img src="{% static 'website/images/sq_img_6.jpg' %}" alt="Job seeker looking for opportunities"
+          class="img-fluid img-shadow">
+        </a>
+      </div>
+      <div class="col-lg-5 ml-auto">
+        <h2 class="section-title mb-3">Why We Are Building Workza</h2>
+        <p class="lead">Finding a job should be simple and honest.</p>
+        <p>Job advertisements shared on social media and some websites can be outdated, misleading or completely fake.
+          Our aim is to give you clear information with a path back to the original source, so you can check it
+          yourself.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="site-section pt-0">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-lg-6 mb-5 mb-lg-0 order-md-2">
+        <img src="{% static 'website/images/sq_img_8.jpg' %}" alt="Applying for a job online"
+          class="img-fluid img-shadow">
+        </a>
+      </div>
+      <div class="col-lg-5 mr-auto order-md-1  mb-5 mb-lg-0">
+        <h2 class="section-title mb-3">How a Job Reaches You</h2>
+        <p class="lead">We check the official source, summarise the details and send you there to apply.</p>
+        <p>Each listing aims to show eligibility, qualifications, experience, vacancies, job description and the last
+          date to apply. TheWorkza does not collect job applications.</p>
+        <p>We are not a government agency or recruitment consultancy, and we never ask for money to get you a job. Pay
+          official application fees only through the portal named in the notification.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section class="site-section">
+  <div class="container">
+    <div class="row mb-5">
+      <div class="col-12 text-center" data-aos="fade">
+        <h2 class="section-title mb-3">Our Team</h2>
+      </div>
+    </div>
+
+    <div class="row align-items-center block__69944">
+
+      <div class="col-md-6">
+        <img src="{% static 'website/images/person_6.jpg' %}" alt="TheWorkza team member"
+          class="img-fluid mb-4 rounded">
+      </div>
+
+      <div class="col-md-6">
+        <h3>Joydeep Baidya</h3>
+        <p class="text-muted">Founder</p>
+        <p>With a background in software development and a passion for building meaningful digital solutions, I founded
+          TheWorkza with a simple vision: to make career opportunities and reliable information more accessible to
+          everyone.</p>
+
+        <p>
+          I believe finding the right opportunity shouldn't be complicated or overwhelming. Through TheWorkza, I aim to
+          build a platform that connects people with opportunities, empowers them with knowledge, and helps them take
+          the next step towards a better future.</p>
+        <div class="social mt-4">
+          <a href="#"aria-label="Facebook"><span class="icon-facebook"></span></a>
+          <a href="#"aria-label="Twitter"><span class="icon-twitter"></span></a>
+          <a href="#"aria-label="Instagram"><span class="icon-instagram"></span></a>
+          <a href="#"aria-label="LinkedIn"><span class="icon-linkedin"></span></a>
+        </div>
+      </div>
+
+      <div class="col-md-6 order-md-2 ml-md-auto">
+        <img src="{% static 'website/images/person_5.jpg' %}" alt="TheWorkza team member"
+          class="img-fluid mb-4 rounded">
+      </div>
+
+      <div class="col-md-6">
+        <h3>[Team Member Name]</h3>
+        <p class="text-muted">[Role]</p>
+        <p>[Write two or three lines about what this person does at TheWorkza.]</p>
+        <div class="social mt-4">
+          <a href="#"><span class="icon-facebook"></span></a>
+          <a href="#"><span class="icon-twitter"></span></a>
+          <a href="#"><span class="icon-instagram"></span></a>
+          <a href="#"><span class="icon-linkedin"></span></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+{% endblock %}

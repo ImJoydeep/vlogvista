@@ -1,0 +1,231 @@
+{% extends 'base.html' %}
+{% load static %}
+
+
+{% block content %}
+
+    <!-- HOME -->
+    <section class="section-hero overlay inner-page bg-image" style="background-image: url('{% static 'website/images/hero_1.jpg' %}');" id="home-section">
+      <div class="container">
+        <div class="row">
+          <div class="col-md-7">
+            <h1 class="text-white font-weight-bold">Terms &amp; Conditions</h1>
+            <div class="custom-breadcrumbs">
+              <a href="{% url 'index' %}">Home</a> <span class="mx-2 slash">/</span>
+              <span class="text-white"><strong>Terms &amp; Conditions</strong></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="site-section" id="next-section">
+      <div class="container">
+        <div class="row">
+
+          <!-- Table of contents -->
+          <div class="col-lg-4 mb-5 mb-lg-0">
+            <div class="p-4 bg-white border rounded" style="position: sticky; top: 100px;">
+              <p class="mb-3 font-weight-bold text-black">On this page</p>
+              <ul class="list-unstyled mb-0">
+                <li class="mb-2"><a href="#acceptance">1. Acceptance of terms</a></li>
+                <li class="mb-2"><a href="#eligibility">2. Eligibility</a></li>
+                <li class="mb-2"><a href="#accounts">3. Your account</a></li>
+                <li class="mb-2"><a href="#candidates">4. Terms for candidates</a></li>
+                <li class="mb-2"><a href="#employers">5. Terms for employers</a></li>
+                <li class="mb-2"><a href="#genuine">6. Genuine listings and reporting</a></li>
+                <li class="mb-2"><a href="#prohibited">7. Prohibited conduct</a></li>
+                <li class="mb-2"><a href="#content">8. Your content</a></li>
+                <li class="mb-2"><a href="#privacy">9. Privacy</a></li>
+                <li class="mb-2"><a href="#ip">10. Intellectual property</a></li>
+                <li class="mb-2"><a href="#third-party">11. Third-party links</a></li>
+                <li class="mb-2"><a href="#termination">12. Suspension and termination</a></li>
+                <li class="mb-2"><a href="#disclaimer">13. Disclaimer</a></li>
+                <li class="mb-2"><a href="#liability">14. Limitation of liability</a></li>
+                <li class="mb-2"><a href="#law">15. Governing law</a></li>
+                <li class="mb-2"><a href="#changes">16. Changes to these terms</a></li>
+                <li class="mb-0"><a href="#contact">17. Contact us</a></li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Terms content -->
+          <div class="col-lg-8">
+            <p class="text-muted mb-4">Last updated: December 18, 2026</p>
+
+            <p class="mb-5">
+              Welcome to TheWorkza. These Terms &amp; Conditions ("Terms") govern your access to and use of
+              the TheWorkza website and services ("Platform"), which connect job seekers
+              ("Candidates") with hiring organisations ("Employers"). Please read them carefully before
+              you use the Platform.
+            </p>
+            <p class="mb-5">
+              TheWorkza is a career and job discovery platform built to make job searching more transparent,
+              trustworthy, and accessible. Our aim is less spam and more genuine opportunities, so these Terms
+              include strict rules against fake vacancies, misleading advertisements, and data collection
+              disguised as recruitment.
+            </p>
+
+            <h2 class="h4 text-black mb-3" id="acceptance">1. Acceptance of terms</h2>
+            <p class="mb-5">
+              By creating an account, browsing, or otherwise using the Platform, you confirm that you have
+              read, understood, and agree to be bound by these Terms and our
+              <a href="{% url 'privacy' %}">Privacy Policy</a>. If you do not agree, please do not use the Platform.
+            </p>
+
+            <h2 class="h4 text-black mb-3" id="eligibility">2. Eligibility</h2>
+            <p class="mb-5">
+              You must be at least 18 years old and legally able to enter into a binding contract under
+              Indian law to use the Platform. If you register on behalf of a company, you confirm that you
+              have the authority to bind that company to these Terms.
+            </p>
+
+            <h2 class="h4 text-black mb-3" id="accounts">3. Your account</h2>
+            <ul class="mb-5">
+              <li class="mb-2">Provide accurate, current, and complete information when you register, and keep it up to date.</li>
+              <li class="mb-2">Keep your password confidential. You are responsible for all activity under your account.</li>
+              <li class="mb-2">Tell us right away at <a href="mailto:support@theworkza.com">support@theworkza.com</a> if you suspect unauthorised access.</li>
+              <li class="mb-0">Each person may hold only one Candidate account. Employers may create accounts for authorised team members.</li>
+            </ul>
+
+            <h2 class="h4 text-black mb-3" id="candidates">4. Terms for candidates</h2>
+            <ul class="mb-5">
+              <li class="mb-2">Your profile, résumé, and application details must be truthful. Do not claim qualifications, experience, or identities that are not yours.</li>
+              <li class="mb-2">When you apply to a job, you allow us to share your profile and documents with the Employer who posted it.</li>
+              <li class="mb-2">TheWorkza does not guarantee interviews, job offers, or employment. Hiring decisions are made solely by Employers.</li>
+              <li class="mb-0">TheWorkza never charges Candidates to apply for a job. Report any request for payment from an Employer to us immediately.</li>
+            </ul>
+
+            <h2 class="h4 text-black mb-3" id="employers">5. Terms for employers</h2>
+            <ul class="mb-5">
+              <li class="mb-2">Job listings must describe real, currently open positions and include accurate details about the role, location, and compensation.</li>
+              <li class="mb-2">You must not charge Candidates any fee for applying, interviewing, or being hired, and must not request deposits or payments of any kind.</li>
+              <li class="mb-2">You must comply with all applicable employment and anti-discrimination laws. Listings may not discriminate on the basis of caste, religion, gender, disability, or any other protected characteristic.</li>
+              <li class="mb-2">Candidate data you receive may be used only for recruitment. You may not sell, share, or use it for marketing.</li>
+              <li class="mb-0">Fees for paid plans, if any, are shown at purchase and are non-refundable unless stated otherwise.</li>
+            </ul>
+
+            <h2 class="h4 text-black mb-3" id="genuine">6. Genuine listings and reporting</h2>
+            <p class="mb-2">
+              Our mission is to reduce misleading job postings. To support it, every Employer, including
+              recruitment consultancies, agrees that:
+            </p>
+            <ul class="mb-3">
+              <li class="mb-2">Each listing is for a real, open position that you intend to fill.</li>
+              <li class="mb-2">If you post on behalf of a client, you must say so clearly in the listing, and you must have the client's permission to advertise the role.</li>
+              <li class="mb-2">You will not use applications to collect résumés or personal data for any purpose other than recruiting for that position.</li>
+              <li class="mb-2">You will give us proof of your identity, business, or authority to hire when we ask for it.</li>
+            </ul>
+            <p class="mb-3">
+              We may review listings, label or reject them, remove any listing that looks fake or misleading,
+              and suspend or permanently ban Employers who repeatedly or seriously break these rules. We may do this
+              without notice, and fees already paid are not refundable in these cases.
+            </p>
+            <p class="mb-5">
+              If you see a suspicious job, please report it through our <a href="{% url 'contact' %}">contact form</a>
+              with the listing's title and Employer name. We will look into reports, but we cannot promise a
+              particular outcome or timeline. Even with these checks, stay careful: never pay money to get a job,
+              and do not share OTPs, bank details, or government ID numbers at the application stage.
+            </p>
+
+            <h2 class="h4 text-black mb-3" id="prohibited">7. Prohibited conduct</h2>
+            <p class="mb-2">When using the Platform, you agree not to:</p>
+            <ul class="mb-5">
+              <li class="mb-2">Post false, misleading, fraudulent, or defamatory content, including fake jobs, fake profiles, or vacancies that do not exist.</li>
+              <li class="mb-2">Post a job listing mainly to promote a company or service, to build a database of résumés or contact details, or to attract traffic, rather than to fill a real opening.</li>
+              <li class="mb-2">Harass, abuse, or discriminate against any person.</li>
+              <li class="mb-2">Scrape, crawl, or collect data from the Platform by automated means without our written permission.</li>
+              <li class="mb-2">Upload viruses, malware, or any code designed to disrupt or gain unauthorised access to the Platform.</li>
+              <li class="mb-2">Impersonate another person or organisation.</li>
+              <li class="mb-0">Use the Platform for any unlawful purpose or in breach of any applicable law.</li>
+            </ul>
+
+            <h2 class="h4 text-black mb-3" id="content">8. Your content</h2>
+            <p class="mb-5">
+              You keep ownership of the content you submit, such as your résumé, profile details, and job
+              listings. By submitting it, you give TheWorkza a non-exclusive, worldwide, royalty-free licence
+              to store, display, and process that content for the purpose of operating and improving the
+              Platform. You are responsible for ensuring you have the right to submit it. We may remove
+              content that breaks these Terms.
+            </p>
+
+            <h2 class="h4 text-black mb-3" id="privacy">9. Privacy</h2>
+            <p class="mb-5">
+              We collect and use personal information as described in our
+              <a href="{% url 'privacy' %}">Privacy Policy</a>. By using the Platform, you consent to that
+              collection and use, in line with applicable data protection laws in India.
+            </p>
+
+            <h2 class="h4 text-black mb-3" id="ip">10. Intellectual property</h2>
+            <p class="mb-5">
+              The Platform, including its name, logo, design, text, graphics, and software, is owned by
+              TheWorkza or its licensors and is protected by intellectual property laws. You may not copy,
+              modify, distribute, or create derivative works from any part of it without our prior written consent.
+            </p>
+
+            <h2 class="h4 text-black mb-3" id="third-party">11. Third-party links</h2>
+            <p class="mb-5">
+              The Platform may link to websites run by Employers or other third parties. We do not control
+              these sites and are not responsible for their content, policies, or practices. Review their
+              terms before you use them.
+            </p>
+
+            <h2 class="h4 text-black mb-3" id="termination">12. Suspension and termination</h2>
+            <p class="mb-5">
+              You may close your account at any time. We may suspend or terminate your access, with or
+              without notice, if you break these Terms, put other users at risk, or if required by law.
+              Sections that by their nature should survive termination, including intellectual property,
+              disclaimers, and limitation of liability, will continue to apply.
+            </p>
+
+            <h2 class="h4 text-black mb-3" id="disclaimer">13. Disclaimer</h2>
+            <p class="mb-5">
+              The Platform is provided on an "as is" and "as available" basis. We work to review listings and
+              remove misleading ones, but TheWorkza cannot verify every Employer, job listing, or Candidate and does not guarantee the accuracy, completeness,
+              or reliability of any content. You are responsible for researching Employers and for any
+              decisions you make based on information found on the Platform.
+            </p>
+
+            <h2 class="h4 text-black mb-3" id="liability">14. Limitation of liability</h2>
+            <p class="mb-5">
+              To the fullest extent permitted by law, TheWorkza and its team will not be liable for any
+              indirect, incidental, special, or consequential damages, or for any loss of income, data, or
+              opportunity, arising from your use of the Platform or from any interaction between Candidates
+              and Employers.
+            </p>
+
+            <h2 class="h4 text-black mb-3" id="law">15. Governing law</h2>
+            <p class="mb-5">
+              These Terms are governed by the laws of India. Any dispute arising from them will be subject
+              to the exclusive jurisdiction of the courts located in Mumbai, Maharashtra.
+            </p>
+
+            <h2 class="h4 text-black mb-3" id="changes">16. Changes to these terms</h2>
+            <p class="mb-5">
+              We may update these Terms from time to time. When we make significant changes, we will update
+              the date at the top of this page and, where appropriate, notify you by email or on the
+              Platform. Continuing to use the Platform after changes take effect means you accept the updated Terms.
+            </p>
+
+            <h2 class="h4 text-black mb-3" id="contact">17. Contact us</h2>
+            <p class="mb-3">If you have any questions about these Terms, please get in touch:</p>
+            <div class="p-4 mb-3 bg-white border rounded">
+              <p class="mb-0 font-weight-bold">Address</p>
+              <p class="mb-4">203 Fake St. Mountain View, Mumbai, India</p>
+
+              <p class="mb-0 font-weight-bold">Phone</p>
+              <p class="mb-4"><a href="tel:+912323235324">+91 232 3235 324</a></p>
+
+              <p class="mb-0 font-weight-bold">Email Address</p>
+              <p class="mb-0"><a href="mailto:support@theworkza.com">support@theworkza.com</a></p>
+            </div>
+            <p class="small text-muted mb-0">
+              Or use our <a href="{% url 'contact' %}">contact form</a>.
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+{% endblock %}

@@ -1,92 +1,72 @@
 from django.urls import reverse_lazy
-from .models import BlogPost, BlogCategory
+from blog.models import BlogPost, BlogCategory
+from jobs.models import Job, JobImage, Company_logo
 from django.shortcuts import render
 
 # Create your views here.
 
+def faq(request):
+   return render(request, 'faq.html', {})
+
+def gallery(request):
+   return render(request, 'gallery.html', {})
+
 def blog(request):
-   return render(request, 'blog.html', {})
+   return render(request, 'blogs/blog.html', {})
 
 def blogsingle(request):
-   return render(request, 'blog-single.html', {})
+   return render(request, 'blogs/blog-single.html', {})
+
+def services(request):
+   return render(request, 'services.html', {})
 
 
 from django.views.generic import (
     ListView,
     DetailView,
-    CreateView,
-    UpdateView,
-    DeleteView,
 )
-
 
 class BlogPostListView(ListView):
     model = BlogPost
-    template_name = "blog/blog_list.html"
+    template_name = "blogs/blog.html"
     context_object_name = "posts"
-    paginate_by = 10
+    paginate_by = 4
 
     def get_queryset(self):
         qs = BlogPost.objects.select_related("category", "image")
-        if self.kwargs.get("category_slug"):
-            qs = qs.filter(
-                category__slug=self.kwargs["category_slug"],
-                status="published",
-            )
-        return qs.filter(status="published").order_by("-created_at")
+
+        # Only published posts for public users
+        if not self.request.user.is_staff:
+            qs = qs.filter(status="published")
+
+        return qs.order_by("-created_at")
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context["categories"] = BlogCategory.objects.all()
+        return context
+
 
 
 class BlogPostDetailView(DetailView):
     model = BlogPost
-    template_name = "blog/blog_detail.html"
+    template_name = "blogs/blog-single.html"
     context_object_name = "post"
 
     def get_queryset(self):
-        return BlogPost.objects.select_related("category", "image").filter(
-            status="published"
-        )
+        qs = BlogPost.objects.select_related("category", "image")
 
+        # Draft visible only to admin
+        if not self.request.user.is_staff:
+            qs = qs.filter(status="published")
 
-class BlogPostCreateView(CreateView):
-    model = BlogPost
-    template_name = "blog/blog_form.html"
-    fields = [
-        "title",
-        "content",
-        "category",
-        "image",
-        "image_alt",
-        "status",
-        "seo_title",
-        "seo_description",
-    ]
+        return qs
 
-    def get_success_url(self):
-        return self.object.get_absolute_url()
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context["categories"] = BlogCategory.objects.all()
+        return context
 
-
-class BlogPostUpdateView(UpdateView):
-    model = BlogPost
-    template_name = "blog/blog_form.html"
-    fields = [
-        "title",
-        "content",
-        "category",
-        "image",
-        "image_alt",
-        "status",
-        "seo_title",
-        "seo_description",
-    ]
-
-    def get_success_url(self):
-        return self.object.get_absolute_url()
-
-
-class BlogPostDeleteView(DeleteView):
-    model = BlogPost
-    template_name = "blog/blog_confirm_delete.html"
-    success_url = reverse_lazy("blog_list")
 
 
 

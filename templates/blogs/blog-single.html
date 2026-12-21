@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<!-- HERO -->
+<section class="section-hero overlay inner-page bg-image"
+         style="background-image: url('{% static 'website/images/hero_1.jpg' %}');"
+         id="home-section">
+
+  <div class="container">
+    <div class="row">
+      <div class="col-md-12">
+
+        <div class="custom-breadcrumbs mb-0 text-white">
+          <span class="slash">Posted by</span> Admin
+          <span class="mx-2 slash">&bullet;</span>
+          <strong>{{ post.created_at|date:"F d, Y" }}</strong>
+        </div>
+
+        <h1 class="text-white mt-3">{{ post.title }}</h1>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BLOG CONTENT -->
+<section class="site-section" id="next-section">
+  <div class="container">
+    <div class="row">
+
+      <!-- MAIN CONTENT -->
+      <div class="col-lg-8 blog-content">
+
+        {% if post.image %}
+          <p>
+            <img src="{{ post.image.image.url }}"
+                 alt="{{ post.image_alt|default:post.title }}"
+                 class="img-fluid rounded mb-4"
+                 loading="lazy">
+          </p>
+        {% endif %}
+
+        <!-- CKEDITOR CONTENT -->
+        <div class="blog-content-body">
+          {{ post.content|safe }}
+        </div>
+
+        <!-- CATEGORY -->
+        {% if post.category %}
+        <div class="pt-5">
+          <p>
+            Category:
+            <a href="#">{{ post.category.name }}</a>
+          </p>
+        </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

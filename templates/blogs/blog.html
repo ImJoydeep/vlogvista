@@ -1,0 +1,71 @@
+{% extends 'base.html' %}
+{% load static %}
+ 
+
+{% block content %}
+
+    <!-- HOME -->
+    <section class="section-hero overlay inner-page bg-image" style="background-image: url('images/hero_1.jpg');" id="home-section">
+      <div class="container">
+        <div class="row">
+          <div class="col-md-7">
+            <h1 class="text-white font-weight-bold">Our Blog</h1>
+            <div class="custom-breadcrumbs">
+              <a href="#">Home</a> <span class="mx-2 slash">/</span>
+              <span class="text-white"><strong>Blogs</strong></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+<section class="site-section">
+  <div class="container">
+
+    <div class="row justify-content-center">
+      {% for post in posts %}
+      <div class="col-6 col-md-4 col-lg-3 mb-5">
+
+        {% if post.image %}
+        <a href="{% url 'blog_detail' post.slug %}">
+          <img src="{{ post.image.image.url }}" alt="alt" class="img-fluid rounded mb-4">
+        </a>
+        {% endif %}
+
+        <h3>
+          <a href="{% url 'blog_detail' post.slug %}" class="text-black">
+            {{ post.title }}
+          </a>
+        </h3>
+
+      </div>
+      {% endfor %}
+    </div>
+
+    <div class="pagination-wrap mt-5">
+      <div class="col-md-12 text-center">
+        <div class="custom-pagination ml-auto">
+
+          {% if page_obj.has_previous %}
+            <a href="?page={{ page_obj.previous_page_number }}" class="prev">Prev</a>
+          {% endif %}
+
+          {% for num in page_obj.paginator.page_range %}
+            {% if page_obj.number == num %}
+              <a href="?page={{ num }}" class="active">{{ num }}</a>
+            {% else %}
+              <a href="?page={{ num }}">{{ num }}</a>
+            {% endif %}
+          {% endfor %}
+
+          {% if page_obj.has_next %}
+            <a href="?page={{ page_obj.next_page_number }}" class="next">Next</a>
+          {% endif %}
+
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+    {% endblock %}
